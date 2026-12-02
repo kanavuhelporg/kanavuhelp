@@ -1481,7 +1481,15 @@ class kanavuhelp extends CI_Controller
             $this->email->subject($userSubject);
             $this->email->message($userMessage);
             $this->email->set_mailtype('html');
-            $userEmailSent = $this->email->send();
+            $userEmailSent = @$this->email->send();
+            // If SMTP fails or is blocked on live server, send via Resend API (HTTPS Port 443)
+            if (!$userEmailSent) {
+                $this->load->library('resend');
+                $res = $this->resend->send($userEmail, $userSubject, $userMessage);
+                if (!empty($res['status'])) {
+                    $userEmailSent = true;
+                }
+            }
         }
 
         // --- 2️⃣ Send Notification Email to Admin (validate from and to first) ---
@@ -1509,7 +1517,15 @@ class kanavuhelp extends CI_Controller
             $this->email->subject($adminSubject);
             $this->email->message($adminMessage);
             $this->email->set_mailtype('html');
-            $adminEmailSent = $this->email->send();
+            $adminEmailSent = @$this->email->send();
+            // If SMTP fails or is blocked on live server, send via Resend API (HTTPS Port 443)
+            if (!$adminEmailSent) {
+                $this->load->library('resend');
+                $res = $this->resend->send($adminEmail, $adminSubject, $adminMessage);
+                if (!empty($res['status'])) {
+                    $adminEmailSent = true;
+                }
+            }
         }
 
         // --- 3️⃣ Flash Message Based on Status ---
