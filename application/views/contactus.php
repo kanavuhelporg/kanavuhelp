@@ -528,7 +528,7 @@
           <div class="contact-info-card">
             <i class="fas fa-envelope contact-icon"></i>
             <h4>Email Address</h4>
-            <p>karthi.easwaramoorthy@gmail.com</p>
+            <p>help.kanavu@gmail.com</p>
           </div>
         </div>
       </div>
