@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sen">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
 
   <style>
     body {
@@ -666,45 +667,60 @@
       margin-bottom: 30px;
       /* Extra space below the carousel */
     }
+
     .card_button {
-    border: 1px solid gray !important;
-    background: none;
-    box-shadow: none;
-}
+      border: 1px solid gray !important;
+      background: none;
+      box-shadow: none;
+    }
 
-.card_button:hover {
-    border: 1px solid gray !important; /* No border on hover */
-    box-shadow: none; /* Prevent any shadow on hover */
-    background: none; /* Ensure background doesn't change */
-}
-.img-placeholder {
-    background-color: white; /* Placeholder background color */
-    display: block;
-    width: 100%; /* Ensures the space is consistent */
-    height: 230px; /* Matches the image height */
-    object-fit: cover; /* Maintains the aspect ratio */
-}
-.img-placeholder:not([src]) {
-    background: url('path/to/placeholder-image.jpg') center center/cover no-repeat;
-}
-/* Ensure the dropdown menu is fully visible on smaller screens */
-@media (max-width: 768px) {
-  #userProfile .dropdown-menu {
-    right: 0 !important; /* Align the dropdown to the right edge */
-    left: auto !important; /* Override default left alignment */
-    min-width: 150px; /* Adjust the width as needed */
-  }
-  
-  #userProfile img {
-    width: 25px; /* Slightly smaller profile image for mobile */
-    height: 25px;
-  }
-  
-  #userProfile .dropdown-item {
-    text-align: center; /* Center-align items for better UX */
-  }
-}
+    .card_button:hover {
+      border: 1px solid gray !important;
+      /* No border on hover */
+      box-shadow: none;
+      /* Prevent any shadow on hover */
+      background: none;
+      /* Ensure background doesn't change */
+    }
 
+    .img-placeholder {
+      background-color: white;
+      /* Placeholder background color */
+      display: block;
+      width: 100%;
+      /* Ensures the space is consistent */
+      height: 230px;
+      /* Matches the image height */
+      object-fit: cover;
+      /* Maintains the aspect ratio */
+    }
+
+    .img-placeholder:not([src]) {
+      background: url('path/to/placeholder-image.jpg') center center/cover no-repeat;
+    }
+
+    /* Ensure the dropdown menu is fully visible on smaller screens */
+    @media (max-width: 768px) {
+      #userProfile .dropdown-menu {
+        right: 0 !important;
+        /* Align the dropdown to the right edge */
+        left: auto !important;
+        /* Override default left alignment */
+        min-width: 150px;
+        /* Adjust the width as needed */
+      }
+
+      #userProfile img {
+        width: 25px;
+        /* Slightly smaller profile image for mobile */
+        height: 25px;
+      }
+
+      #userProfile .dropdown-item {
+        text-align: center;
+        /* Center-align items for better UX */
+      }
+    }
   </style>
 </head>
 
@@ -712,8 +728,8 @@
   <nav class="navbar navbar-expand-lg bg-white py-4 fixed-top">
     <div class="container-fluid">
       <a class="navbar-brand me-auto" href="https://www.kanavu.org/">
-                <img src="<?= base_url('assets/img/KSV LOGO (14).png') ?>" alt="Kanavu_help" style="height: 70px; width: auto;">
-            </a>
+        <img src="<?= base_url('assets/img/KSV LOGO (14).png') ?>" alt="Kanavu_help" style="height: 70px; width: auto;">
+      </a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
         <span class="navbar-toggler-icon"></span>
@@ -722,168 +738,201 @@
       <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
         <div class="offcanvas-header">
           <h5 class="offcanvas-title">
-             <a href="https://www.kanavu.org/">
-               <img src="<?= base_url('assets/img/KSV LOGO (14).png') ?>" alt="Kanavu_help" style="height: 70px; width: auto;">
-             </a>
+            <a href="https://www.kanavu.org/">
+              <img src="<?= base_url('assets/img/KSV LOGO (14).png') ?>" alt="Kanavu_help"
+                style="height: 70px; width: auto;">
+            </a>
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-                    <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
-                        <li class="nav-item">
-                            <a id="kanavuhomepage" class="nav-link mx-lg-2" href="<?= base_url('') ?>">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a id="aboutuspage" class="nav-link mx-lg-2 " href="<?= base_url('/abouts') ?>">About us</a>
-                        </li>
-                        <li class="nav-item" style="display: none;">
-                            <a id="individualpage" class="nav-link mx-lg-2" href="<?= base_url('/individual') ?>">Start a Fundraiser</a>
-                        </li>
-                        <li class="nav-item">
-                            <a id="donatepage" class="nav-link mx-lg-2" href="<?= base_url('/donate') ?>">Donate</a>
-                        </li>
-                        <li class="nav-item">
-                            <a id="fundraiserenquirypage" class="nav-link mx-lg-2" href="<?= base_url('/fundraiser-enquiry') ?>">Start a Fundraiser</a>
-                        </li>
-                        <li class="nav-item">
-                            <a id="blogs" class="nav-link mx-lg-2" href="<?= base_url('/blogs') ?>">Blog</a>
-                        </li>
-                        <li class="nav-item">
-                            <a id="contactuspage" class="nav-link mx-lg-2" href="<?= base_url('/contactus') ?>">Contact Us</a>
-                        </li>
-                        <?php if ($this->session->userdata('Kanavu_userId')): ?>
-                            <li class="nav-item">
-                                <a id="signinpage" class="nav-link mx-lg-2" href="<?= base_url('/login') ?>">View Dashboard</a>
-                            </li>
-                        <?php else: ?>
-                            <li class="nav-item">
-                                <a id="signinpage" class="nav-link mx-lg-2" href="<?= base_url('/login') ?>">Sign In</a>
-                            </li>
-                        <?php endif; ?>
-                    </ul>
-                    <div class="d-flex align-items-center ms-auto">
-                        <?php if ($this->session->userdata('Kanavu_userId')): ?>
-                            <div class="d-flex align-items-center">
-                                <div class="dropdown" id="userProfile">
-                                    <div class="d-flex align-items-center" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <img src="<?= base_url('/assets/img/Ellipse 12.png') ?>" alt="Profile Image" style="width: 30px; height: 30px; border-radius: 50%;">
-                                        <span class="ms-2"><?= $this->session->userdata('Kanavu_userName'); ?></span>
-                                    </div>
-                                    <ul class="dropdown-menu dropdown-menu-end">
-                                        <li>
-                                            <a class="dropdown-item" href="<?= base_url('/logout') ?>">
-                                                <i class="fas fa-sign-out-alt"></i> Logout
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-                    </div>
+          <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a id="kanavuhomepage" class="nav-link mx-lg-2" href="<?= base_url('') ?>">Home</a>
+            </li>
+            <li class="nav-item">
+              <a id="aboutuspage" class="nav-link mx-lg-2 " href="<?= base_url('/abouts') ?>">About us</a>
+            </li>
+            <li class="nav-item" style="display: none;">
+              <a id="individualpage" class="nav-link mx-lg-2" href="<?= base_url('/individual') ?>">Start a
+                Fundraiser</a>
+            </li>
+            <li class="nav-item">
+              <a id="donatepage" class="nav-link mx-lg-2" href="<?= base_url('/donate') ?>">Donate</a>
+            </li>
+            <li class="nav-item">
+              <a id="fundraiserenquirypage" class="nav-link mx-lg-2" href="<?= base_url('/fundraiser-enquiry') ?>">Start
+                a Fundraiser</a>
+            </li>
+            <li class="nav-item">
+              <a id="blogs" class="nav-link mx-lg-2" href="<?= base_url('/blogs') ?>">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a id="contactuspage" class="nav-link mx-lg-2" href="<?= base_url('/contactus') ?>">Contact Us</a>
+            </li>
+            <?php if ($this->session->userdata('Kanavu_userId')): ?>
+              <li class="nav-item">
+                <a id="signinpage" class="nav-link mx-lg-2" href="<?= base_url('/login') ?>">View Dashboard</a>
+              </li>
+            <?php else: ?>
+              <li class="nav-item">
+                <a id="signinpage" class="nav-link mx-lg-2" href="<?= base_url('/login') ?>">Sign In</a>
+              </li>
+            <?php endif; ?>
+          </ul>
+          <div class="d-flex align-items-center ms-auto">
+            <?php if ($this->session->userdata('Kanavu_userId')): ?>
+              <div class="d-flex align-items-center">
+                <div class="dropdown" id="userProfile">
+                  <div class="d-flex align-items-center" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="<?= base_url('/assets/img/Ellipse 12.png') ?>" alt="Profile Image"
+                      style="width: 30px; height: 30px; border-radius: 50%;">
+                    <span class="ms-2"><?= $this->session->userdata('Kanavu_userName'); ?></span>
+                  </div>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="<?= base_url('/logout') ?>">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                      </a>
+                    </li>
+                  </ul>
                 </div>
+              </div>
+            <?php endif; ?>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
 
   <div class="container">
     <div>
-        <h1>Privacy Policy</h1>
+      <h1>Privacy Policy</h1>
 
-        <p>Effective Date: [12/11/2024]</p>
-  </div>
-        <h2>INTRODUCTION</h2>
-        <h5><strong>Welcome to Kanavu’s "Privacy Notice."</strong></h5>
-        <p>Kanavu respects your privacy and is committed to protecting your personal data. This Privacy Policy notice explains how we handle your personal data when you visit our website (regardless of where you visit it from) and outlines your privacy rights and how the law protects you.</p>
-        <p>This policy notice applies to all/any users accessing or using services on the Platform. Please refer to the Glossary at the end for definitions of key terms used in this document.</p>
-
-        <h4>1.	WHO WE ARE</h4>
-        <ul>
-            <strong>a.	The Purpose of This Privacy Notice</strong> 
-              <ul><li>This Privacy Notice explains how Kanavu collects, uses, and processes your personal data when you access or interact with the Kanavu website and its associated services (the website and connected services are collectively referred to as the “Platform” in this Privacy Notice).</li>
-            <li>The Platform is not intended for children, and we do not knowingly collect data related to children.</li>
-            <li>o	It is important to read this Privacy Notice alongside any other privacy or data processing notices we may provide at specific times when collecting or processing your personal data. This ensures you have a complete understanding of how and why we use your information. Please note that this Privacy Notice complements those notices and does not replace them.</li></ul>
-        </ul>
-        <ul>
-            <strong>b.	Controllers</strong> 
-              <ul><li>The Kanavu Group comprises multiple legal entities. This Privacy Notice is issued on behalf of the entire Kanavu Group. Therefore, when we use terms like "Kanavu," "we," "us," or "our" in this Privacy Notice, we are referring to the specific company within the Kanavu Group that is responsible for processing your personal data.</li>
-            <li>Kanavu Social Ventures is the controller and responsible for this website. We have appointed a Data Privacy Manager to oversee questions related to this Privacy Notice.</li>
-              <strong>Contact Details:</strong> 
-              <p>1. Name of Data Privacy Manager: Karthi Easwaramoorthy</p>
-              <p>2. Email address: help.kanavu@gmail.com</p>
-              <p>3. Address: 21/83A, Annamalai Kottai, Periyakattu Thottam, Sivagiri, Erode- 638109, Tamil Nadu</p>
-              <p>4. Phone number: 9379248387</p></ul>
-        </ul>
-
-        <ul>
-            <strong>c.	Changes to the Privacy Notice and Your Duty to Inform Us of Changes</strong> 
-              <ul><li>This version of the Privacy Notice was last updated on 21st November, and previous versions can be obtained by contacting us.</li>
-            <li>It is important that the personal data we hold about you is accurate and current. Please keep us informed if your personal data changes during your relationship with us.</li>
-            </ul>
-        </ul>
-
-        <h4>2.	THE DATA WE COLLECT ABOUT YOU</h4>
-        <p>Personal data, or personal information, means any information about an individual from which that person can be identified. It does not include data where the identity has been removed (anonymous data).</p>
-          <p>We may collect, use, store, and transfer various kinds of personal data, grouped as follows:</p>
-          <p><strong>We may collect, use, store, and transfer various kinds of personal data, grouped as follows:</strong></p>
-          <p>1. Identity Data: First name, last name, username, date of birth, language preferences, and gender.</p>
-          <p>2. Contact Data: Email address. </P>
-          <p>3. Financial Data: Payment card details.</p>
-          <p>4. Transaction Data: Details about payments and services purchased.</p>
-          <p>5. Technical Data: Geolocation, login data, browser type/version, operating system, and platform.</p>
-          <p>6. Profile Data: Username, preferences, survey responses, and feedback.</p>
-          <p>7. Usage Data: Information about how you use the Platform.</p>
-          <p>We also collect, use and share Aggregated Data such as statistical or demographic data for any purpose.</p>
-
-<p>Aggregated Data may be derived from your personal data but is not considered personal data in law as this data does not directly or indirectly reveal your identity. For example, we may aggregate your Usage Data to calculate the percentage of users accessing a specific website feature.</p>
-
-<p>However, if we combine or connect Aggregated Data with your personal data so that it can directly or indirectly identify you, we treat the combined data as personal data which will be used in accordance with this Privacy Notice.</p>
-
-
-        <h2>IF YOU FAIL TO PROVIDE PERSONAL DATA:</h2>
-        <p>Where we need to collect personal data by law, or under the terms of a contract we have with you and you fail to provide that data when requested, we may not be able to offer the services that we aim to. In this case, we may have to cancel the service you have with us but we will notify you if this is the case at the time.
-</p>
-
-        <h4>3.	HOW IS YOUR PERSONAL DATA COLLECTED?</h4>
-        <h5>We collect data using:</h5>
-        <p>1. Direct Interactions: You may provide Identity and Contact Data when you: </p>
-        <ul>
-            <li>Create an account.</li>
-            <li>Subscribe to newsletters. </li>
-            <li>Enter a competition or survey</li>
-            <li>Providing feedback.</li>
-        </ul>
-        <p>2.	Automated Technologies or Interactions: We may automatically collect Technical Data using cookies and other technologies.</p>
-
-
-        <h4>4.	HOW WE USE YOUR PERSONAL DATA</h4>
-        <p>We will only use your personal data when legally allowed, typically for the following purposes:</p>
-        <ul>
-            <li>Performance of a Contract: To provide services you request.</li>
-            <li>Legitimate Interests: To improve our services or ensure security.</li>
-            <li>Compliance with Legal Obligations: When required by law.</li>
-        </ul>
-
-        <h4>5.	DATA SECURITY</h4>
-        <p>We have put appropriate security measures in place to prevent your personal data from unauthorized access, loss, or alteration.</p>
-
-        <h4>6.	YOUR LEGAL RIGHTS</h4>
-        <p>Under data protection laws, you have rights to: </p>
-        <ul>
-            <li>Access your personal data.</li>
-            <li>Correct inaccurate or incomplete data.</li>
-            <li>Request erasure of your data.</li>
-            <li>Object to processing for legitimate interests</li>
-            <li>Restrict processing of your data.</li>
-            <li>To exercise any of these rights, please contact us using the details provided in Section 1b.</li>
-        </ul>
-        <h4>7. Glossary</h4>
-        <ul>
-          <li><span class="fw-bold">Controller:</span> The entity responsible for determining how and why your personal data is processed.</li>
-          <li><span class="fw-bold">Platform: </span>Refers to the Kanavu website and associated services.</li>
-          <li><span class="fw-bold">Personal Data: </span>Information that identifies an individual.</li>
-        </ul>
-
+      <p>Effective Date: [12/11/2024]</p>
     </div>
+    <h2>INTRODUCTION</h2>
+    <h5><strong>Welcome to Kanavu’s "Privacy Notice."</strong></h5>
+    <p>Kanavu respects your privacy and is committed to protecting your personal data. This Privacy Policy notice
+      explains how we handle your personal data when you visit our website (regardless of where you visit it from) and
+      outlines your privacy rights and how the law protects you.</p>
+    <p>This policy notice applies to all/any users accessing or using services on the Platform. Please refer to the
+      Glossary at the end for definitions of key terms used in this document.</p>
+
+    <h4>1. WHO WE ARE</h4>
+    <ul>
+      <strong>a. The Purpose of This Privacy Notice</strong>
+      <ul>
+        <li>This Privacy Notice explains how Kanavu collects, uses, and processes your personal data when you access or
+          interact with the Kanavu website and its associated services (the website and connected services are
+          collectively referred to as the “Platform” in this Privacy Notice).</li>
+        <li>The Platform is not intended for children, and we do not knowingly collect data related to children.</li>
+        <li>o It is important to read this Privacy Notice alongside any other privacy or data processing notices we may
+          provide at specific times when collecting or processing your personal data. This ensures you have a complete
+          understanding of how and why we use your information. Please note that this Privacy Notice complements those
+          notices and does not replace them.</li>
+      </ul>
+    </ul>
+    <ul>
+      <strong>b. Controllers</strong>
+      <ul>
+        <li>The Kanavu Group comprises multiple legal entities. This Privacy Notice is issued on behalf of the entire
+          Kanavu Group. Therefore, when we use terms like "Kanavu," "we," "us," or "our" in this Privacy Notice, we are
+          referring to the specific company within the Kanavu Group that is responsible for processing your personal
+          data.</li>
+        <li>Kanavu Social Ventures is the controller and responsible for this website. We have appointed a Data Privacy
+          Manager to oversee questions related to this Privacy Notice.</li>
+        <strong>Contact Details:</strong>
+        <p>1. Name of Data Privacy Manager: Karthi Easwaramoorthy</p>
+        <p>2. Email address: help.kanavu@gmail.com</p>
+        <p>3. Address: 21/83A, Annamalai Kottai, Periyakattu Thottam, Sivagiri, Erode- 638109, Tamil Nadu</p>
+        <p>4. Phone number: +91 90806 56436</p>
+      </ul>
+    </ul>
+
+    <ul>
+      <strong>c. Changes to the Privacy Notice and Your Duty to Inform Us of Changes</strong>
+      <ul>
+        <li>This version of the Privacy Notice was last updated on 21st November, and previous versions can be obtained
+          by contacting us.</li>
+        <li>It is important that the personal data we hold about you is accurate and current. Please keep us informed if
+          your personal data changes during your relationship with us.</li>
+      </ul>
+    </ul>
+
+    <h4>2. THE DATA WE COLLECT ABOUT YOU</h4>
+    <p>Personal data, or personal information, means any information about an individual from which that person can be
+      identified. It does not include data where the identity has been removed (anonymous data).</p>
+    <p>We may collect, use, store, and transfer various kinds of personal data, grouped as follows:</p>
+    <p><strong>We may collect, use, store, and transfer various kinds of personal data, grouped as follows:</strong></p>
+    <p>1. Identity Data: First name, last name, username, date of birth, language preferences, and gender.</p>
+    <p>2. Contact Data: Email address. </P>
+    <p>3. Financial Data: Payment card details.</p>
+    <p>4. Transaction Data: Details about payments and services purchased.</p>
+    <p>5. Technical Data: Geolocation, login data, browser type/version, operating system, and platform.</p>
+    <p>6. Profile Data: Username, preferences, survey responses, and feedback.</p>
+    <p>7. Usage Data: Information about how you use the Platform.</p>
+    <p>We also collect, use and share Aggregated Data such as statistical or demographic data for any purpose.</p>
+
+    <p>Aggregated Data may be derived from your personal data but is not considered personal data in law as this data
+      does not directly or indirectly reveal your identity. For example, we may aggregate your Usage Data to calculate
+      the percentage of users accessing a specific website feature.</p>
+
+    <p>However, if we combine or connect Aggregated Data with your personal data so that it can directly or indirectly
+      identify you, we treat the combined data as personal data which will be used in accordance with this Privacy
+      Notice.</p>
+
+
+    <h2>IF YOU FAIL TO PROVIDE PERSONAL DATA:</h2>
+    <p>Where we need to collect personal data by law, or under the terms of a contract we have with you and you fail to
+      provide that data when requested, we may not be able to offer the services that we aim to. In this case, we may
+      have to cancel the service you have with us but we will notify you if this is the case at the time.
+    </p>
+
+    <h4>3. HOW IS YOUR PERSONAL DATA COLLECTED?</h4>
+    <h5>We collect data using:</h5>
+    <p>1. Direct Interactions: You may provide Identity and Contact Data when you: </p>
+    <ul>
+      <li>Create an account.</li>
+      <li>Subscribe to newsletters. </li>
+      <li>Enter a competition or survey</li>
+      <li>Providing feedback.</li>
+    </ul>
+    <p>2. Automated Technologies or Interactions: We may automatically collect Technical Data using cookies and other
+      technologies.</p>
+
+
+    <h4>4. HOW WE USE YOUR PERSONAL DATA</h4>
+    <p>We will only use your personal data when legally allowed, typically for the following purposes:</p>
+    <ul>
+      <li>Performance of a Contract: To provide services you request.</li>
+      <li>Legitimate Interests: To improve our services or ensure security.</li>
+      <li>Compliance with Legal Obligations: When required by law.</li>
+    </ul>
+
+    <h4>5. DATA SECURITY</h4>
+    <p>We have put appropriate security measures in place to prevent your personal data from unauthorized access, loss,
+      or alteration.</p>
+
+    <h4>6. YOUR LEGAL RIGHTS</h4>
+    <p>Under data protection laws, you have rights to: </p>
+    <ul>
+      <li>Access your personal data.</li>
+      <li>Correct inaccurate or incomplete data.</li>
+      <li>Request erasure of your data.</li>
+      <li>Object to processing for legitimate interests</li>
+      <li>Restrict processing of your data.</li>
+      <li>To exercise any of these rights, please contact us using the details provided in Section 1b.</li>
+    </ul>
+    <h4>7. Glossary</h4>
+    <ul>
+      <li><span class="fw-bold">Controller:</span> The entity responsible for determining how and why your personal data
+        is processed.</li>
+      <li><span class="fw-bold">Platform: </span>Refers to the Kanavu website and associated services.</li>
+      <li><span class="fw-bold">Personal Data: </span>Information that identifies an individual.</li>
+    </ul>
+
+  </div>
 
 
   <div class="footer">
@@ -902,17 +951,20 @@
       </div>
       <div class="social-icons d-flex justify-content-center text-center my-2">
         <a href="https://www.facebook.com/" target="_blank" class="mx-2">
-          <img src="<?= base_url('assets/img/facebook-f.svg') ?>" alt="Facebook Logo" class="img-fluid" style="max-width: 30px;">
+          <img src="<?= base_url('assets/img/facebook-f.svg') ?>" alt="Facebook Logo" class="img-fluid"
+            style="max-width: 30px;">
         </a>
         <a href="https://twitter.com/" target="_blank" class="mx-2">
-          <img src="<?= base_url('assets/img/twitter.svg') ?>" alt="Twitter Logo" class="img-fluid" style="max-width: 30px;">
+          <img src="<?= base_url('assets/img/twitter.svg') ?>" alt="Twitter Logo" class="img-fluid"
+            style="max-width: 30px;">
         </a>
         <a href="https://www.linkedin.com/" target="_blank" class="mx-2">
-          <img src="<?= base_url('assets/img/linkedin-in.svg') ?>" alt="LinkedIn Logo" class="img-fluid" style="max-width: 30px;">
+          <img src="<?= base_url('assets/img/linkedin-in.svg') ?>" alt="LinkedIn Logo" class="img-fluid"
+            style="max-width: 30px;">
         </a>
       </div>
-      <img src="<?= base_url('assets/img/footer-secured-card 1.svg') ?>" alt="Secure Card" class="footimg img-fluid mx-auto d-block"
-        style="max-width: 200px;">
+      <img src="<?= base_url('assets/img/footer-secured-card 1.svg') ?>" alt="Secure Card"
+        class="footimg img-fluid mx-auto d-block" style="max-width: 200px;">
       <p class="text-center" style="font-size:15px;">
         Copyright <span id="currentYear"></span> @ kanavu.help. All Rights Reserved.
       </p>
