@@ -1449,7 +1449,7 @@ class kanavuhelp extends CI_Controller
         $userName = $data['name'];
         $userMsg = nl2br($data['message']); // Keep line breaks
         $userPhone = $data['phone'];
-        $adminEmail = 'support@kanavu.help';
+        $adminEmails = ['kanavustartupvillage@gmail.com', 'run.kananvustartupvillage@gmail.com'];
 
         // --- 1️⃣ Send Confirmation Email to the User ---
         $userSubject = 'Thanks for contacting The Kanavu Trust';
@@ -1510,20 +1510,28 @@ class kanavuhelp extends CI_Controller
             </html>
         ";
 
-        if ($isFromValid && !empty($adminEmail) && filter_var($adminEmail, FILTER_VALIDATE_EMAIL)) {
-            $this->email->clear();
-            $this->email->from($fromEmail, 'Kanavu Help Website');
-            $this->email->to($adminEmail);
-            $this->email->subject($adminSubject);
-            $this->email->message($adminMessage);
-            $this->email->set_mailtype('html');
-            $adminEmailSent = @$this->email->send();
-            // If SMTP fails or is blocked on live server, send via Resend API (HTTPS Port 443)
-            if (!$adminEmailSent) {
-                $this->load->library('resend');
-                $res = $this->resend->send($adminEmail, $adminSubject, $adminMessage);
-                if (!empty($res['status'])) {
-                    $adminEmailSent = true;
+        if ($isFromValid && !empty($adminEmails)) {
+            foreach ($adminEmails as $toAdmin) {
+                $toAdmin = trim($toAdmin);
+                if (!empty($toAdmin) && filter_var($toAdmin, FILTER_VALIDATE_EMAIL)) {
+                    $this->email->clear();
+                    $this->email->from($fromEmail, 'Kanavu Help Website');
+                    $this->email->to($toAdmin);
+                    $this->email->subject($adminSubject);
+                    $this->email->message($adminMessage);
+                    $this->email->set_mailtype('html');
+                    $sent = @$this->email->send();
+                    // If SMTP fails or is blocked on live server, send via Resend API (HTTPS Port 443)
+                    if (!$sent) {
+                        $this->load->library('resend');
+                        $res = $this->resend->send($toAdmin, $adminSubject, $adminMessage);
+                        if (!empty($res['status'])) {
+                            $sent = true;
+                        }
+                    }
+                    if ($sent) {
+                        $adminEmailSent = true;
+                    }
                 }
             }
         }
