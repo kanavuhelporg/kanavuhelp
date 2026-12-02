@@ -585,6 +585,21 @@
     <!-- Footer content will be loaded here -->
   </div>
 
+  <!-- Sending Progress Modal -->
+  <div class="modal fade" id="sendingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center py-4">
+          <div class="spinner-border text-danger mb-3" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Sending...</span>
+          </div>
+          <h5 class="mb-2">Please wait...</h5>
+          <p class="text-muted mb-0">Sending your message. Please do not close or refresh this page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Success/Error Modal -->
   <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -621,6 +636,11 @@
       document.getElementById("submitButton").addEventListener("click", function (e) {
         e.preventDefault();
         if (validateForm()) {
+          const submitBtn = document.getElementById("submitButton");
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...';
+          const sendingModal = new bootstrap.Modal(document.getElementById("sendingModal"));
+          sendingModal.show();
           document.getElementById("myForm").submit();
         }
       });
